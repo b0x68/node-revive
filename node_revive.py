@@ -16,7 +16,7 @@ for line in lines:
     node = parts[0]
     status = parts[1]
     reason = parts[3]
-    nodes[node] = {"status": Status, "Reason": reason}
+    nodes[node] = {"Status": status, "Reason": reason}
 
     for node, state in nodes.items():
         print(f"{node}: {state['status']} - {state['Reason']}")
