@@ -8,7 +8,7 @@ command = [
 ]
 
 result = subprocess.run(command, capture_output=True, text=True, check=True)
-lines = result.stdout.strip().split("\n")
+lines = result.stdout.strip().splitlines()
 
 for line in lines:
     parts = line.split("|")
