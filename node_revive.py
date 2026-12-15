@@ -3,7 +3,6 @@ import subprocess
 command = [
     "sinfo", "-N", "-h",
     "-t", "drain,down,fail,maint",
-    "-p", "<partition>",
     "-o", "%N|%T|%P|%E|%H",
 ]
 
