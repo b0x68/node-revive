@@ -15,8 +15,8 @@ for line in lines:
     parts = line.split("|")
     node = parts[0]
     status = parts[1]
-    reason = parts[3]
+    reason = parts[2]
     nodes[node] = {"Status": status, "Reason": reason}
 
-    for node, state in nodes.items():
-        print(f"{node}: {state['Status']} - {state['Reason']}")
+for node, state in nodes.items():
+    print(f"{node}: {state['Status']} - {state['Reason']}")
