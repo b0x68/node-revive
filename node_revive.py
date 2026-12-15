@@ -19,4 +19,4 @@ for line in lines:
     nodes[node] = {"Status": status, "Reason": reason}
 
     for node, state in nodes.items():
-        print(f"{node}: {state['status']} - {state['Reason']}")
+        print(f"{node}: {state['Status']} - {state['Reason']}")
