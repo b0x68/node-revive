@@ -1,5 +1,13 @@
 import subprocess
 
+def classify(reason):
+    text = reason.lower()
+    if "gpu" in text or "xid" in text:
+        return "gpu"
+    if "unexpectedly rebooted" in text:
+        return "rebooted"
+    return "other"
+
 command = [
     "sinfo", "-N", "-h",
     "-t", "drain,down,fail,maint",
@@ -16,7 +24,11 @@ for line in lines:
     node = parts[0]
     status = parts[1]
     reason = parts[2]
-    nodes[node] = {"Status": status, "Reason": reason}
+    nodes[node] = {
+        "status": status,
+        "reason": reason,
+        "category": classify(reason),
+    }
 
 for node, state in nodes.items():
-    print(f"{node}: {state['Status']} - {state['Reason']}")
+    print(f"{node}: {state['status']} - {state['reason']} ({state['category']})")
